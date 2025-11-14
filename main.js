@@ -1,5 +1,3 @@
-navigator.sendBeacon = () => 0;
-// Math.random = () => 0;
 Element.prototype.addEventListener = function (a, b, c) {
   switch (a) {
     case "animationend":
