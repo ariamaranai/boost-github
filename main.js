@@ -70,7 +70,7 @@ Object.prototype.hasOwnProperty.call = (a, b) => {
     case "onTouchEnd":
     case "role":
     case "tabIndex":
-      return;
+      return 0;
     default:
       // typeof b == "string" && b.length > 2 && (z[b] ? ++z[b] : z[b] = 1);
       return b in a;
