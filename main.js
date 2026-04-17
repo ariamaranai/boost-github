@@ -1,32 +1,35 @@
-Element.prototype.addEventListener = function (a, b, c) {
-  switch (a) {
-    case "animationend":
-    case "animationiteration":
-    case "animationstart":
-    case "auxclick":
-    case "compositionend":
-    case "compositionstart":
-    case "compositionupdate":
-    case "contextmenu":
-    case "dblclick":
-    case "encrypted":
-    case "error":
-    case "gotpointercapture":
-    case "lostpointercapture":
-    case "pointercancel":
-    case "pointerdown":
-    case "pointermove":
-    case "pointerout":
-    case "pointerover":
-    case "pointerup":
-    case "touchcancel":
-    case "touchend":
-    case "touchmove":
-    case "touchstart":
-      return 0;
-    default:
-      return EventTarget.prototype.addEventListener.call(this, a, b, c);
-  }
+{
+  let _addEventListener = EventTarget.prototype.addEventListener;
+  Element.prototype.addEventListener = function (a, b, c) {
+    switch (a) {
+      case "animationend":
+      case "animationiteration":
+      case "animationstart":
+      case "auxclick":
+      case "compositionend":
+      case "compositionstart":
+      case "compositionupdate":
+      case "contextmenu":
+      case "dblclick":
+      case "encrypted":
+      case "error":
+      case "gotpointercapture":
+      case "lostpointercapture":
+      case "pointercancel":
+      case "pointerdown":
+      case "pointermove":
+      case "pointerout":
+      case "pointerover":
+      case "pointerup":
+      case "touchcancel":
+      case "touchend":
+      case "touchmove":
+      case "touchstart":
+        return;
+      default:
+        return _addEventListener.call(this, a, b, c);
+    }
+}
 }
 Object.prototype.hasOwnProperty.call = (a, b) => {
   switch (b) {
@@ -67,7 +70,7 @@ Object.prototype.hasOwnProperty.call = (a, b) => {
     case "onTouchEnd":
     case "role":
     case "tabIndex":
-      return 0;
+      return;
     default:
       // typeof b == "string" && b.length > 2 && (z[b] ? ++z[b] : z[b] = 1);
       return b in a;
