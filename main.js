@@ -25,7 +25,7 @@
       case "touchend":
       case "touchmove":
       case "touchstart":
-        return;
+        return 0;
       default:
         return _addEventListener.call(this, a, b, c);
     }
